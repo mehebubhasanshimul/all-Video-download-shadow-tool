@@ -29,7 +29,10 @@
         .notch { width: 140px; height: 30px; background: #0a0b0f; border-radius: 0 0 18px 18px; margin: 0 auto; top: -2px; position: relative; }
         .app-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 16px; }
         .app-header .left { display: flex; align-items: center; gap: 12px; }
-        .app-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #6c5ce7, #a29bfe, #fd79a8); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fff; box-shadow: 0 4px 15px rgba(108,92,231,0.4); }
+        
+        /* 📸 অনলাইন লোগো স্টাইল */
+        .app-logo-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 4px 15px rgba(108,92,231,0.5); border: 1px solid #3b3d4a; }
+        
         .app-name { font-size: 18px; font-weight: 800; color: #e8eaed; letter-spacing: -0.3px; }
         .app-name span { background: linear-gradient(135deg, #a29bfe, #fd79a8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .app-sub { font-size: 11px; color: #6b7280; font-weight: 400; margin-top: -2px; }
@@ -117,8 +120,7 @@
         .modal .m-btn.secondary { background: #2a2b36; color: #9ca3af; }
         .modal .m-btn.danger { background: #3a1a1a; color: #f87171; }
         .modal .m-btn:hover { opacity: 0.9; }
-        .modal .m-input { width: 100%; padding: 12px; background: #0d0e15; border: 1px solid #2a2b36; border-radius: 8px; color: #e8eaed; font-size: 13px; margin-bottom: 16px; font-family: monospace; }
-        .modal .m-input:focus { border-color: #6c5ce7; outline: none; }
+        
         .modal .auth-box {
             background: #0d1a0d;
             border: 1px solid #1a3a1a;
@@ -132,6 +134,13 @@
         }
         .modal .auth-box .check { color: #34d399; font-size: 16px; }
         .modal .auth-box .label { color: #6b7280; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* 📱 ডেভলপার কন্টাক্ট সোশ্যাল গ্রিড স্টাইল */
+        .social-container { display: flex; justify-content: center; gap: 24px; margin: 20px 0 10px; }
+        .social-card { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: 0.2s; }
+        .social-card:hover { transform: scale(1.1); }
+        .social-icon-box { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .social-text { font-size: 12px; font-weight: 600; color: #9ca3af; }
 
         .toast {
             position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
@@ -154,7 +163,7 @@
 
     <div class="app-header">
         <div class="left">
-            <div class="app-icon">S</div>
+            <img src="https://i.postimg.cc/m2v68v81/shadow-joker-logo.png" class="app-logo-img" alt="Logo">
             <div>
                 <div class="app-name">SHADOW <span>DOWNLOADER</span></div>
                 <div class="app-sub" id="apiStatus">🟢 API: Shadow Universal Engine</div>
@@ -213,7 +222,7 @@
         <div class="nav-item active"><span class="nav-icon">🏠</span><span>Home</span></div>
         <div class="nav-item" onclick="showToast('Downloads opened')"><span class="nav-icon">⬇️</span><span>Downloads</span></div>
         <div class="nav-item" onclick="showToast('History')"><span class="nav-icon">🕐</span><span>History</span></div>
-        <div class="nav-item" onclick="showToast('Settings')"><span class="nav-icon">⚙️</span><span>Settings</span></div>
+        <div class="nav-item" onclick="openModal('devModal')"><span class="nav-icon">💻</span><span>SHADOW JOKER</span></div>
     </div>
 
     <div class="credit-text">DESIGNED BY <strong>SHADOW JOKER</strong> • v3.0</div>
@@ -242,10 +251,7 @@
             <div class="m-icon">🔑</div>
             <h3>⚙️ Engine Status</h3>
             <p>Connected to Shadow Custom Render API Engine (Active).</p>
-            <input class="m-input" id="tgBotTokenInput" placeholder="Optional Telegram Token" />
-            <input class="m-input" id="tgChatIdInput" placeholder="Optional Telegram Chat ID" />
-            <button class="m-btn primary" onclick="saveApiConfig()">💾 Save Changes</button>
-            <button class="m-btn secondary" onclick="closeModal('apiModal')">Close</button>
+            <button class="m-btn secondary" style="margin-top:20px;" onclick="closeModal('apiModal')">Close</button>
         </div>
     </div>
 
@@ -255,6 +261,27 @@
             <h3>📡 Session Activity Logs</h3>
             <p id="telegramLog" style="font-size:11px;text-align:left;background:#0d0e15;padding:12px;border-radius:8px;font-family:monospace;max-height:200px;overflow-y:auto; color: #a29bfe;">No current logs.</p>
             <button class="m-btn primary" onclick="closeModal('telegramModal')">OK</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="devModal">
+        <div class="modal">
+            <div class="m-icon">⚡</div>
+            <h3>Developer Info</h3>
+            <p style="font-size:13px; margin-bottom:10px;">Project developed and maintained by SHADOW JOKER.</p>
+            
+            <div class="social-container">
+                <a href="https://wa.me/8801950178309" target="_blank" class="social-card">
+                    <div class="social-icon-box" style="background:#25D366; color:#fff;">💬</div>
+                    <div class="social-text">WhatsApp</div>
+                </a>
+                <a href="https://t.me/SHADOW_JOKER_CTH" target="_blank" class="social-card">
+                    <div class="social-icon-box" style="background:#0088cc; color:#fff;">✈️</div>
+                    <div class="social-text">Telegram</div>
+                </a>
+            </div>
+
+            <button class="m-btn secondary" style="margin-top:14px;" onclick="closeModal('devModal')">Close</button>
         </div>
     </div>
 </div>
@@ -310,11 +337,6 @@ function logEvent(text) {
     telegramLog.push(`[${timestamp}] ${text}`);
     const logEl = document.getElementById('telegramLog');
     if(logEl) logEl.innerHTML = telegramLog.join("<br/>");
-}
-
-function saveApiConfig() {
-    closeModal('apiModal');
-    showToast("Settings updated locally.");
 }
 
 async function handleDownload() {
